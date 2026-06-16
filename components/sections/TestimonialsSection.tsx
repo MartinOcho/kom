@@ -3,24 +3,24 @@ import { Star } from 'lucide-react';
 
 const testimonials = [
   {
-    name: 'Jean Dupont',
-    company: 'Tech Solutions Inc.',
-    role: 'CEO',
-    content: 'OchoKOM a transformé notre infrastructure digitale. Excellent service et support.',
+    name: 'Alice Kavunga',
+    company: 'E-commerce Startup',
+    role: 'Fondatrice',
+    content: 'Martin a complètement transformé notre plateforme web. Un travail de qualité exceptionnelle, très professionnel.',
     rating: 5,
   },
   {
-    name: 'Marie Martin',
-    company: 'Digital Marketing Co.',
-    role: 'Directrice',
-    content: 'Les solutions proposées ont dépassé nos attentes. Équipe très professionnelle.',
+    name: 'Joseph Mabuti',
+    company: 'Fintech Innovation',
+    role: 'Product Manager',
+    content: 'L\'application mobile qu\'il a développée dépasse complètement nos attentes. Un vrai partenaire de confiance.',
     rating: 5,
   },
   {
-    name: 'Pierre Durand',
-    company: 'Commerce Online Ltd.',
-    role: 'Responsable IT',
-    content: 'Partnership fructueuse depuis 2 ans. Très recommandé pour tout projet web.',
+    name: 'Sophie Laurent',
+    company: 'Agence Marketing Digital',
+    role: 'Directrice Projets',
+    content: 'Travail remarquable, excellente communication et livrables toujours à temps. Je recommande vivement Martin.',
     rating: 5,
   },
 ];
@@ -30,8 +30,8 @@ export default function TestimonialsSection() {
     <section className="py-20 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="Ce que Disent nos Clients"
-          subtitle="Découvrez les expériences de nos clients satisfaits"
+          title="Retours de Mes Clients"
+          subtitle="Ce que mes clients disent de mon travail"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

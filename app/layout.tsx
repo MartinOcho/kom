@@ -5,10 +5,10 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'OchoKOM - Solutions Digitales de Qualité',
-  description: 'OchoKOM crée des solutions digitales de qualité. Basé à Kinshasa, nous offrons des services web, mobile, cloud et IT innovation pour transformer votre entreprise.',
-  keywords: ['OchoKOM', 'solutions digitales', 'développement web', 'applications mobile', 'infrastructure cloud', 'Kinshasa'],
-  authors: [{ name: 'OchoKOM' }],
+  title: 'Martin Ocho - Développeur Indépendant | OchoKom',
+  description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des plateformes web et des solutions technologiques à impact réel.',
+  keywords: ['Martin Ocho', 'développeur indépendant', 'développement web', 'applications mobiles', 'design UX/UI', 'OchoKom', 'freelance'],
+  authors: [{ name: 'Martin Ocho' }],
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.ico',
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://ochokom.com',
-    title: 'OchoKOM - Solutions Digitales de Qualité',
-    description: 'OchoKOM crée des solutions digitales de qualité. Basé à Kinshasa, nous offrons des services web, mobile, cloud et IT innovation.',
+    title: 'Martin Ocho - Développeur Indépendant | OchoKom',
+    description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des plateformes web et des solutions technologiques à impact réel.',
   },
 };
 

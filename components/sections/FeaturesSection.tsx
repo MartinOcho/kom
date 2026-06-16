@@ -39,8 +39,8 @@ export default function FeaturesSection() {
     <section className="py-20 bg-white dark:bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          title="Nos Services"
-          subtitle="Découvrez l'ensemble de nos solutions pour propulser votre entreprise"
+          title="Mes Services"
+          subtitle="Ce que je propose pour concrétiser votre projet"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

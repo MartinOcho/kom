@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Zap, Shield, Rocket } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Zap, Shield, Rocket } from 'lucide-react';
 import { Button, Badge } from '@/components/ui';
 
 export default function HeroSection() {
@@ -12,28 +12,28 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="space-y-6">
             <div>
-              <Badge variant="primary">Innovation Digitale</Badge>
+              <Badge variant="primary">Développeur Indépendant</Badge>
             </div>
             
             <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-              Solutions Digitales
-              <span className="text-gradient"> de Qualité</span>
+              Je crée des applications
+              <span className="text-gradient"> utiles et innovantes</span>
             </h1>
 
             <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-              Chez OchoKOM, nous créons des solutions digitales de qualité professionnelle. Du développement web à l'infrastructure cloud, nous transformons votre vision en réalité avec expertise et innovation.
+              Bonjour, je suis Martin Ocho. Je transforme des idées en solutions numériques concrètes : applications mobiles, plateformes web, et interfaces modernes qui répondent à de vrais besoins.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/contact">
                 <Button size="lg">
-                  Commencer Maintenant
+                  Parlons de votre projet
                   <ArrowRight className="ml-2" size={20} />
                 </Button>
               </Link>
-              <Link href="/features">
+              <Link href="/about">
                 <Button variant="outline" size="lg">
-                  Découvrir les Fonctionnalités
+                  En savoir plus sur moi
                 </Button>
               </Link>
             </div>
@@ -41,15 +41,15 @@ export default function HeroSection() {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200 dark:border-gray-700">
               <div>
-                <p className="text-3xl font-bold text-primary">50+</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Projets Réussis</p>
+                <p className="text-3xl font-bold text-primary">15+</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Projets Complétés</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-secondary">30+</p>
+                <p className="text-3xl font-bold text-secondary">10+</p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Clients Satisfaits</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-accent">5+</p>
+                <p className="text-3xl font-bold text-accent">6+</p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Années d'Expérience</p>
               </div>
             </div>

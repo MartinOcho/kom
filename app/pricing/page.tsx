@@ -3,53 +3,53 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 
 export const metadata = {
-  title: 'Tarifs - OchoKOM',
-  description: 'Découvrez nos plans de tarification flexibles et adaptés à vos besoins.',
+  title: 'Tarifs & Plans - Martin Ocho',
+  description: 'Découvrez les tarifs et plans flexibles pour vos projets de développement.',
 };
 
 const plans = [
   {
-    name: 'Starter',
-    price: '990',
-    period: 'CHF',
-    description: 'Parfait pour les petits projets',
+    name: 'Consultation',
+    price: '$50',
+    period: '/h',
+    description: 'Pour discuter de votre projet et trouver les meilleures solutions',
     features: [
-      { name: 'Développement web', included: true },
-      { name: 'Responsive design', included: true },
-      { name: 'Hosting basique', included: true },
-      { name: 'Support email', included: true },
-      { name: 'Monitoring', included: false },
-      { name: 'Support 24/7', included: false },
+      { name: 'Consultation stratégique', included: true },
+      { name: 'Tech stack analysis', included: true },
+      { name: 'Architecture design', included: true },
+      { name: 'Durée : 1 heure', included: true },
+      { name: 'Suivi illimité', included: false },
+      { name: 'Support prioritaire', included: false },
     ],
     highlighted: false,
   },
   {
-    name: 'Professional',
-    price: '2490',
-    period: 'CHF',
-    description: 'Pour les projets d\'envergure moyenne',
+    name: 'Projet Standard',
+    price: 'À partir de',
+    period: '$2,500',
+    description: 'Pour les petits à moyens projets avec livrables définis',
     features: [
-      { name: 'Développement web avancé', included: true },
-      { name: 'Applications mobile', included: true },
-      { name: 'Infrastructure cloud', included: true },
-      { name: 'Support 24/7', included: true },
-      { name: 'Monitoring et analytics', included: true },
-      { name: 'Consulting inclus', included: false },
+      { name: 'Développement complet', included: true },
+      { name: 'Design UI/UX', included: true },
+      { name: 'Responsive design', included: true },
+      { name: 'Tests et optimisation', included: true },
+      { name: 'Déploiement', included: true },
+      { name: 'Support post-lancement', included: true },
     ],
     highlighted: true,
   },
   {
-    name: 'Enterprise',
+    name: 'Projet Custom',
     price: 'Sur Devis',
     period: '',
-    description: 'Solutions sur mesure et à grande échelle',
+    description: 'Pour les projets complexes avec besoins spécifiques',
     features: [
-      { name: 'Solutions entièrement personnalisées', included: true },
-      { name: 'DevOps et CI/CD', included: true },
-      { name: 'Cybersécurité avancée', included: true },
-      { name: 'Support prioritaire 24/7', included: true },
-      { name: 'Consulting stratégique', included: true },
-      { name: 'SLA garantis', included: true },
+      { name: 'Développement entièrement personnalisé', included: true },
+      { name: 'DevOps et infrastructure', included: true },
+      { name: 'Scalabilité et performance', included: true },
+      { name: 'Support technique continu', included: true },
+      { name: 'Maintenance et évolution', included: true },
+      { name: 'SLA et garanties', included: true },
     ],
     highlighted: false,
   },
@@ -62,9 +62,9 @@ export default function Pricing() {
       <section className="min-h-[50vh] flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-4 text-gradient">Nos Tarifs</h1>
+            <h1 className="text-5xl font-bold mb-4 text-gradient">Tarification Flexible</h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Plans flexibles adaptés à tous les budgets et besoins.
+              Des plans adaptés à la taille et la complexité de votre projet.
             </p>
           </div>
         </div>
@@ -95,7 +95,6 @@ export default function Pricing() {
                 <div className="mb-6">
                   <span className="text-4xl font-bold">{plan.price}</span>
                   {plan.period && <span className="text-gray-600 dark:text-gray-400 ml-2">{plan.period}</span>}
-                  {!plan.period && <span className="text-gray-600 dark:text-gray-400 ml-2">/mois</span>}
                 </div>
 
                 <Link href="/contact" className="block mb-8">

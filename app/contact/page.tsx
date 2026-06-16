@@ -35,9 +35,9 @@ export default function Contact() {
       <section className="min-h-[50vh] flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-4 text-gradient">Nous Contacter</h1>
+            <h1 className="text-5xl font-bold mb-4 text-gradient">Parlons de votre projet</h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Vous avez une question ou un projet ? Contactez-nous dès maintenant.
+              Avez-vous une idée de projet ? Une question ? Je serais ravi de vous entendre.
             </p>
           </div>
         </div>
@@ -53,8 +53,8 @@ export default function Contact() {
                 <Mail size={24} />
               </div>
               <h3 className="text-xl font-bold mb-2">Email</h3>
-              <a href="mailto:contact@ochokom.com" className="text-primary hover:underline">
-                contact@ochokom.com
+              <a href="mailto:martin@ochokom.com" className="text-primary hover:underline">
+                martin@ochokom.com
               </a>
             </Card>
 
@@ -63,7 +63,7 @@ export default function Contact() {
                 <Phone size={24} />
               </div>
               <h3 className="text-xl font-bold mb-2">Téléphone</h3>
-              <a href="tel:+1234567890" className="text-primary hover:underline">
+              <a href="tel:+243859528579" className="text-primary hover:underline">
                 +243 859 528 579
               </a>
             </Card>
@@ -74,7 +74,7 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold mb-2">Localisation</h3>
               <p className="text-gray-600 dark:text-gray-400">
-                Kinshasa, RDC
+                Disponible pour des projets distants
               </p>
             </Card>
           </div>
@@ -85,7 +85,7 @@ export default function Contact() {
               {submitted && (
                 <div className="mb-6 p-4 bg-green-100 text-green-800 rounded-lg flex items-center space-x-2">
                   <MessageSquare size={20} />
-                  <span>Merci ! Votre message a été envoyé avec succès.</span>
+                  <span>Merci ! J'ai reçu votre message et vous répondrai rapidement.</span>
                 </div>
               )}
 
@@ -120,7 +120,7 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium mb-2">Téléphone</label>
+                    <label className="block text-sm font-medium mb-2">Téléphone (optionnel)</label>
                     <input
                       type="tel"
                       name="phone"
@@ -132,7 +132,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2">Sujet</label>
+                    <label className="block text-sm font-medium mb-2">Type de Projet</label>
                     <select
                       name="subject"
                       value={formData.subject}
@@ -140,18 +140,19 @@ export default function Contact() {
                       required
                       className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-800"
                     >
-                      <option value="">Sélectionnez un sujet</option>
+                      <option value="">Sélectionnez un type</option>
                       <option value="web">Développement Web</option>
-                      <option value="mobile">Applications Mobile</option>
-                      <option value="cloud">Infrastructure Cloud</option>
-                      <option value="consulting">Consultation</option>
+                      <option value="mobile">Application Mobile</option>
+                      <option value="design">Design UX/UI</option>
+                      <option value="consultation">Consultation</option>
+                      <option value="maintenance">Support & Maintenance</option>
                       <option value="other">Autre</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Message</label>
+                  <label className="block text-sm font-medium mb-2">Votre Message</label>
                   <textarea
                     name="message"
                     value={formData.message}
@@ -159,7 +160,7 @@ export default function Contact() {
                     required
                     rows={6}
                     className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-800 resize-none"
-                    placeholder="Décrivez votre projet ou vos besoins..."
+                    placeholder="Décrivez votre projet, vos idées, ou vos questions..."
                   />
                 </div>
 
@@ -172,12 +173,38 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Section - Placeholder */}
+      {/* Next Steps Section */}
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-12">Où nous Trouver</h2>
-          <div className="bg-gradient-to-r from-primary to-secondary rounded-lg h-96 flex items-center justify-center text-white">
-            <p className="text-lg">Carte interactive disponible bientôt</p>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-12">Après votre message</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 text-lg font-bold">
+                1
+              </div>
+              <h3 className="font-bold mb-2">Réponse rapide</h3>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">
+                Je vous répondrai dans les 24 heures
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 text-lg font-bold">
+                2
+              </div>
+              <h3 className="font-bold mb-2">Consultation Gratuite</h3>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">
+                Discutons de vos idées et de la meilleure approche
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 text-lg font-bold">
+                3
+              </div>
+              <h3 className="font-bold mb-2">Devis Détaillé</h3>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">
+                Recevez un devis personnalisé pour votre projet
+              </p>
+            </div>
           </div>
         </div>
       </section>

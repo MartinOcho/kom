@@ -1,6 +1,19 @@
-# OchoKOM - Site d'Entreprise
+# Martin Ocho - Portfolio & Services
 
-Site professionnel pour OchoKOM construit avec Next.js 14, TypeScript et Tailwind CSS.
+Site personnel de Martin Ocho, développeur indépendant. Présente mes services, mon expertise et mes projets.
+
+Construit avec **Next.js 14**, **TypeScript**, **Tailwind CSS** et **Lucide React Icons**.
+
+## 🎯 À Propos
+
+Ce site présente Martin Ocho, développeur indépendant passionné par la création d'applications innovantes et la résolution de problèmes technologiques. Les services offerts incluent :
+
+- Développement d'applications web
+- Applications mobiles
+- Design UX/UI
+- Backend & Architecture de données
+- Intégration d'APIs
+- Consultation technologique
 
 ## 🚀 Démarrage Rapide
 
@@ -33,21 +46,20 @@ Accédez à [http://localhost:3000](http://localhost:3000)
 ```
 ochokom/
 ├── app/                      # Next.js App Router
-│   ├── about/               # Page À Propos
-│   ├── features/            # Page Fonctionnalités
-│   ├── pricing/             # Page Tarifs
-│   ├── contact/             # Page Contact
+│   ├── about/               # À Propos - Martin Ocho
+│   ├── features/            # Services & Expertise
+│   ├── pricing/             # Tarifs & Plans
+│   ├── contact/             # Formulaire de contact
 │   ├── layout.tsx           # Layout principal
-│   └── page.tsx             # Accueil
+│   └── page.tsx             # Page d'accueil
 ├── components/              # Composants React
 │   ├── layout/             # Header, Footer
-│   ├── sections/           # Sections réutilisables
-│   └── ui/                 # Composants UI de base
+│   ├── sections/           # Sections réutilisables (Hero, Services, etc)
+│   └── ui/                 # Composants UI de base (Button, Card, etc)
 ├── lib/                    # Utilitaires
 ├── public/                 # Fichiers statiques
 ├── styles/                 # Styles globaux
 ├── tailwind.config.js      # Configuration Tailwind
-├── tsconfig.json           # Configuration TypeScript
 └── package.json
 ```
 
@@ -61,21 +73,22 @@ ochokom/
 
 ## 📄 Pages Principales
 
-- **Accueil** (`/`) - Landing page avec sections hero, services, témoignages
-- **À Propos** (`/about`) - Présentation de l'entreprise, mission, valeurs
-- **Fonctionnalités** (`/features`) - Tous les services proposés
-- **Tarifs** (`/pricing`) - Plans de tarification avec comparaison
-- **Contact** (`/contact`) - Formulaire de contact
+- **Accueil** (`/`) - Landing page avec sections hero, services, témoignages, CTA
+- **À Propos** (`/about`) - Présentation de Martin Ocho, expertise, philosophie
+- **Services** (`/features`) - Tous les services et domaines d'expertise
+- **Tarifs** (`/pricing`) - Plans de tarification (Consultation, Projet Standard, Projet Custom)
+- **Contact** (`/contact`) - Formulaire de contact avec étapes suivantes
 
 ## 🎯 Fonctionnalités
 
 - ✅ Design responsive (mobile, tablet, desktop)
-- ✅ Dark mode support (classe CSS)
+- ✅ Dark mode support
 - ✅ Optimisation SEO complète
 - ✅ Formulaire de contact fonctionnel
 - ✅ Composants réutilisables
 - ✅ Animations et transitions fluides
 - ✅ Performance optimisée
+- ✅ Icônes Lucide React
 
 ## 🔧 Scripts Disponibles
 
@@ -95,11 +108,11 @@ npm run lint
 
 ## 🌈 Palette de Couleurs
 
-- **Primaire**: #0066FF (Bleu)
-- **Secondaire**: #00A3E0 (Cyan)
-- **Accent**: #FF6B35 (Orange)
-- **Dark**: #0F1419
-- **Light**: #F5F7FA
+- **Primaire**: #04A9FB (Bleu)
+- **Secondaire**: #04A9FB (Bleu)
+- **Accent**: #04A9FB (Bleu)
+- **Dark**: #0F1419 (Bleu très foncé)
+- **Light**: #EEF5FC (Bleu très pâle)
 
 ## 📱 Responsive Design
 
