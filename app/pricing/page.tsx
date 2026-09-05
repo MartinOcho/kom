@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 
 export const metadata = {
-  title: 'Tarifs & Plans - Martin Ocho',
-  description: 'Découvrez les tarifs et plans flexibles pour vos projets de développement.',
+  title: 'Tarification pour projets web et applications',
+  description: 'Un accompagnement sur mesure selon la complexité du projet, avec un cadre clair pour le développement web et les applications.',
 };
 
 const plans = [

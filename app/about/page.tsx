@@ -4,8 +4,8 @@ import Image from 'next/image';
 import { Code, Smartphone, Database, Zap, Layers, Shield } from 'lucide-react';
 
 export const metadata = {
-  title: 'À Propos - Martin Ocho | Développeur Indépendant',
-  description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des interfaces modernes et des solutions technologiques à impact réel.',
+  title: 'À propos de Martin Ocho',
+  description: 'Découvrez le parcours, l’approche et les domaines d’expertise de Martin Ocho, développeur indépendant orienté solutions utiles et durables.',
 };
 
 export default function About() {

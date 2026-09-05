@@ -34,10 +34,10 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Expertise</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link href="#" className="hover:text-white transition">Développement Web</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Applications Mobile</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Design UX/UI</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Consultation</Link></li>
+              <li><Link href="/features" className="hover:text-white transition">Développement web</Link></li>
+              <li><Link href="/features" className="hover:text-white transition">Applications</Link></li>
+              <li><Link href="/features" className="hover:text-white transition">UX/UI</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition">Accompagnement</Link></li>
             </ul>
           </div>
 
@@ -68,10 +68,6 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
           <p>&copy; {currentYear} Martin Ocho - OchoKOM. Tous droits réservés.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="#" className="hover:text-white transition">Politique de Confidentialité</Link>
-            <Link href="#" className="hover:text-white transition">Conditions d'Utilisation</Link>
-          </div>
         </div>
       </div>
     </footer>

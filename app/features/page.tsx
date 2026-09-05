@@ -15,8 +15,8 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Services & Expertise - Martin Ocho',
-  description: 'Découvrez tous les services que je propose : développement web, applications mobiles, design UX/UI et plus.',
+  title: 'Services et expertise',
+  description: 'Services de développement web, applications, UX/UI et accompagnement technique pour des projets concrets et évolutifs.',
 };
 
 const features = [

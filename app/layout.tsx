@@ -6,10 +6,21 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Martin Ocho - Développeur Indépendant | OchoKOM',
-  description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des plateformes web et des solutions technologiques à impact réel.',
-  keywords: ['Martin Ocho', 'développeur indépendant', 'développement web', 'applications mobiles', 'design UX/UI', 'OchoKOM', 'freelance'],
+  metadataBase: new URL('https://ochokom.com'),
+  title: {
+    default: 'Martin Ocho | Développeur indépendant & solutions web',
+    template: '%s | Martin Ocho',
+  },
+  description: 'Développeur indépendant spécialisé dans les applications web, la conception d’interfaces et la transformation digitale de projets concrets.',
+  keywords: ['Martin Ocho', 'développeur indépendant', 'développement web', 'applications web', 'design UX/UI', 'OchoKOM', 'freelance'],
   authors: [{ name: 'Martin Ocho' }],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.ico',
@@ -24,8 +35,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://ochokom.com',
-    title: 'Martin Ocho - Développeur Indépendant | OchoKOM',
-    description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des plateformes web et des solutions technologiques à impact réel.',
+    title: 'Martin Ocho | Développeur indépendant & solutions web',
+    description: 'Développeur indépendant spécialisé dans les applications web, la conception d’interfaces et la transformation digitale de projets concrets.',
+    siteName: 'OchoKOM',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Martin Ocho | Développeur indépendant & solutions web',
+    description: 'Développeur indépendant spécialisé dans les applications web, la conception d’interfaces et la transformation digitale de projets concrets.',
   },
 };
 

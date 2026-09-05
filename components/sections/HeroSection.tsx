@@ -12,16 +12,16 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="space-y-6">
             <div>
-              <Badge variant="primary">Développeur Indépendant</Badge>
+              <Badge variant="primary">Développeur indépendant</Badge>
             </div>
-            
+
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug">
-              Je crée des applications
-              <span className="text-primary"> utiles et innovantes</span>
+              Je conçois des solutions web
+              <span className="text-primary"> simples, solides et utiles</span>
             </h1>
 
             <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-              Bonjour, je suis Martin Ocho. Je transforme des idées en solutions numériques concrètes : applications mobiles, plateformes web, et interfaces modernes qui répondent à de vrais besoins.
+              Martin Ocho accompagne les projets qui ont besoin d’une vraie réflexion produit, d’une interface claire et d’une mise en œuvre technique fiable.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -33,25 +33,13 @@ export default function HeroSection() {
               </Link>
               <Link href="/about">
                 <Button variant="outline" size="lg">
-                  En savoir plus sur moi
+                  En savoir plus
                 </Button>
               </Link>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200 dark:border-gray-700">
-              <div>
-                <p className="text-3xl font-bold text-primary">15+</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Projets Complétés</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-secondary">10+</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Clients Satisfaits</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-accent">6+</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Années d'Expérience</p>
-              </div>
+            <div className="pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400">
+              Développement web, interfaces, applications et accompagnement technique pour des projets concrets.
             </div>
           </div>
 
