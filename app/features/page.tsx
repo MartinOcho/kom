@@ -15,8 +15,8 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Services et expertise',
-  description: 'Services de développement web, applications, UX/UI et accompagnement technique pour des projets concrets et évolutifs.',
+  title: 'Services de développement web et applications',
+  description: 'Services de développement web, applications, UX/UI et accompagnement technique pour des projets concrets, fiables et évolutifs.',
 };
 
 const features = [

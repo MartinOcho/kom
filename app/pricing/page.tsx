@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 
 export const metadata = {
-  title: 'Tarification pour projets web et applications',
-  description: 'Un accompagnement sur mesure selon la complexité du projet, avec un cadre clair pour le développement web et les applications.',
+  title: 'Tarifs pour projets web et applications',
+  description: 'Tarifs clairs pour le développement web, les applications et l’accompagnement technique selon la complexité du projet.',
 };
 
 const plans = [

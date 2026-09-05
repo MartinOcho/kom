@@ -1,8 +1,8 @@
  import ContactForm from '@/components/contact/ContactForm';
 
 export const metadata = {
-  title: 'Contactez Martin Ocho',
-  description: 'Contactez Martin Ocho pour un projet de développement web, d’application ou de design UX/UI.',
+  title: 'Contactez Martin Ocho | Projet web et application',
+  description: 'Contactez Martin Ocho pour un projet de développement web, d’application ou de design UX/UI avec une approche claire et concrète.',
 };
 
 export default function Contact() {

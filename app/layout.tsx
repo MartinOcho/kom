@@ -8,11 +8,11 @@ import Footer from '@/components/layout/Footer';
 export const metadata: Metadata = {
   metadataBase: new URL('https://ochokom.com'),
   title: {
-    default: 'Martin Ocho | Développeur indépendant & solutions web',
+    default: 'Martin Ocho | Développeur web freelance & solutions numériques',
     template: '%s | Martin Ocho',
   },
-  description: 'Développeur indépendant spécialisé dans les applications web, la conception d’interfaces et la transformation digitale de projets concrets.',
-  keywords: ['Martin Ocho', 'développeur indépendant', 'développement web', 'applications web', 'design UX/UI', 'OchoKOM', 'freelance'],
+  description: 'Développeur web freelance spécialisé dans les sites, applications et interfaces web fiables, utiles et conçus pour des projets concrets.',
+  keywords: ['Martin Ocho', 'développeur web freelance', 'développement web', 'applications web', 'design UX/UI', 'OchoKOM', 'freelance', 'site vitrine', 'application web'],
   authors: [{ name: 'Martin Ocho' }],
   robots: {
     index: true,
