@@ -37,23 +37,24 @@ export default function TestimonialsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <Card key={index}>
-              <div className="flex items-center space-x-1 mb-4">
-                {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star key={i} size={18} className="fill-accent text-accent" />
-                ))}
-              </div>
-              
-              <p className="text-gray-700 dark:text-gray-300 mb-6 italic">
-                "{testimonial.content}"
-              </p>
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="flex items-center">
+                    {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      <Star key={i} size={16} className="text-accent" />
+                    ))}
+                  </div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{testimonial.company}</div>
+                </div>
 
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                <p className="font-semibold">{testimonial.name}</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {testimonial.role} at {testimonial.company}
-                </p>
-              </div>
-            </Card>
+                <p className="text-gray-700 dark:text-gray-300 mb-6">"{testimonial.content}"</p>
+
+                <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                  <p className="font-semibold">{testimonial.name}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    {testimonial.role}
+                  </p>
+                </div>
+              </Card>
           ))}
         </div>
       </div>

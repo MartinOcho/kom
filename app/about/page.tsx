@@ -12,10 +12,10 @@ export default function About() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="min-h-[50vh] flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900 py-20">
+      <section className="min-h-[50vh] flex items-center bg-white dark:bg-dark py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-4 text-gradient">Martin Ocho</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 text-primary">Martin Ocho</h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Développeur indépendant passionné par la création d'applications et la résolution de problèmes grâce à la technologie.
             </p>
@@ -44,7 +44,7 @@ export default function About() {
                     alt="Martin Ocho"
                     width={420}
                     height={420}
-                    className="rounded-2xl shadow-lg w-full max-w-sm object-cover"
+                    className="rounded-xl shadow-sm w-full max-w-sm object-cover"
                     priority
                   />
                 </div>
@@ -69,10 +69,10 @@ export default function About() {
             subtitle="Les technologies et services que je maîtrise"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center text-white mb-4">
-                <Smartphone size={24} />
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                <Smartphone size={20} />
               </div>
               <h3 className="text-xl font-bold mb-2">Applications Mobiles</h3>
               <p className="text-gray-600 dark:text-gray-400">
@@ -81,8 +81,8 @@ export default function About() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center text-white mb-4">
-                <Code size={24} />
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                <Code size={20} />
               </div>
               <h3 className="text-xl font-bold mb-2">Développement Web</h3>
               <p className="text-gray-600 dark:text-gray-400">
@@ -91,8 +91,8 @@ export default function About() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-accent to-primary rounded-lg flex items-center justify-center text-white mb-4">
-                <Layers size={24} />
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                <Layers size={20} />
               </div>
               <h3 className="text-xl font-bold mb-2">Conception d'Interfaces</h3>
               <p className="text-gray-600 dark:text-gray-400">
@@ -101,8 +101,8 @@ export default function About() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center text-white mb-4">
-                <Database size={24} />
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                <Database size={20} />
               </div>
               <h3 className="text-xl font-bold mb-2">Backend & Bases de Données</h3>
               <p className="text-gray-600 dark:text-gray-400">
@@ -111,8 +111,8 @@ export default function About() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center text-white mb-4">
-                <Zap size={24} />
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                <Zap size={20} />
               </div>
               <h3 className="text-xl font-bold mb-2">Intégration d'APIs</h3>
               <p className="text-gray-600 dark:text-gray-400">
@@ -121,8 +121,8 @@ export default function About() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-accent to-primary rounded-lg flex items-center justify-center text-white mb-4">
-                <Shield size={24} />
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                <Shield size={20} />
               </div>
               <h3 className="text-xl font-bold mb-2">Solutions Innovantes</h3>
               <p className="text-gray-600 dark:text-gray-400">
@@ -136,7 +136,7 @@ export default function About() {
       {/* Philosophy */}
       <section className="py-20 bg-white dark:bg-dark">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-primary/5 to-secondary/5 dark:from-primary/10 dark:to-secondary/10 rounded-2xl p-8 md:p-12 border border-primary/20">
+          <div className="bg-white/5 dark:bg-primary/5 rounded-2xl p-8 md:p-12 border border-primary/20">
             <h2 className="text-3xl font-bold mb-6 text-primary">Ma Philosophie</h2>
             <div className="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
               <p>
@@ -151,14 +151,14 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-primary to-secondary text-white text-center">
+      <section className="py-20 bg-primary text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-4">Parlons de votre projet</h2>
-          <p className="text-xl opacity-90 mb-8">
+          <h2 className="text-3xl md:text-4xl font-semibold mb-4">Parlons de votre projet</h2>
+          <p className="text-lg opacity-90 mb-8">
             Je serais ravi de discuter de vos idées et explorer comment je peux vous aider à les concrétiser.
           </p>
           <Link href="/contact">
-            <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary">
+            <Button size="lg" className="bg-white hover:bg-gray-100" style={{ color: 'var(--color-primary)' }}>
               Me Contacter
             </Button>
           </Link>

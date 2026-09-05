@@ -91,10 +91,10 @@ export default function Contact() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="min-h-[50vh] flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900 py-20">
+      <section className="min-h-[50vh] flex items-center bg-white dark:bg-dark py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-4 text-gradient">Parlons de votre projet</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 text-primary">Parlons de votre projet</h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Avez-vous une idée de projet ? Une question ? Je serais ravi de vous entendre.
             </p>
@@ -108,7 +108,7 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
             {/* Contact Info */}
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center text-white mb-4">
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
                 <Mail size={24} />
               </div>
               <h3 className="text-xl font-bold mb-2">Email</h3>
@@ -118,7 +118,7 @@ export default function Contact() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center text-white mb-4">
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
                 <Phone size={24} />
               </div>
               <h3 className="text-xl font-bold mb-2">Téléphone</h3>
@@ -128,7 +128,7 @@ export default function Contact() {
             </Card>
 
             <Card>
-              <div className="w-12 h-12 bg-gradient-to-r from-accent to-primary rounded-lg flex items-center justify-center text-white mb-4">
+              <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
                 <MapPin size={24} />
               </div>
               <h3 className="text-xl font-bold mb-2">Localisation</h3>
@@ -260,7 +260,7 @@ export default function Contact() {
           <h2 className="text-3xl font-bold text-center mb-12">Après votre message</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 text-lg font-bold">
+              <div className="w-10 h-10 bg-neutral-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mx-auto mb-4 text-lg font-bold">
                 1
               </div>
               <h3 className="font-bold mb-2">Réponse rapide</h3>
@@ -269,7 +269,7 @@ export default function Contact() {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 text-lg font-bold">
+              <div className="w-10 h-10 bg-neutral-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mx-auto mb-4 text-lg font-bold">
                 2
               </div>
               <h3 className="font-bold mb-2">Consultation Gratuite</h3>
@@ -278,7 +278,7 @@ export default function Contact() {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white mx-auto mb-4 text-lg font-bold">
+              <div className="w-10 h-10 bg-neutral-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mx-auto mb-4 text-lg font-bold">
                 3
               </div>
               <h3 className="font-bold mb-2">Devis Détaillé</h3>

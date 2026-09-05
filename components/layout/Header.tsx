@@ -17,12 +17,12 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-dark shadow-sm">
+    <header className="sticky top-0 z-50 bg-white dark:bg-dark border-b dark:border-gray-800 shadow-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="Accueil - OchoKOM">
-            <OchoKOMLogo size={40} title="OchoKOM - Martin Ocho" />
+            <OchoKOMLogo size={40} title="OchoKOM - Martin Ocho" className="color-primary" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -42,9 +42,9 @@ export default function Header() {
           <div className="hidden md:flex items-center space-x-4">
             <Link
               href="/contact"
-              className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors"
+              className="px-4 py-2 bg-primary text-white rounded-md hover:bg-opacity-95 transition-colors"
             >
-              Démarrer
+              Contact
             </Link>
           </div>
 
@@ -76,9 +76,9 @@ export default function Header() {
               ))}
               <Link
                 href="/contact"
-                className="px-4 py-2 bg-primary text-white rounded hover:bg-blue-600 transition-colors text-sm font-medium"
+                className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-95 transition-colors text-sm font-medium"
               >
-                Démarrer
+                Contact
               </Link>
             </nav>
           </div>

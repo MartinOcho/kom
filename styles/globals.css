@@ -31,18 +31,39 @@ button {
     @apply animate-fade-in;
   }
 
-  .text-gradient {
-    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  /* Prefer a subtle accent text utility instead of broad gradients */
+  .text-accent {
+    color: theme('colors.primary', '#0ea5e9');
   }
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* CSS variables for a restrained palette */
+:root {
+  --color-primary:  #0b5fff; /* keep one strong primary */
+  --color-secondary: #06b6d4;
+  --color-accent: #f97316;
+  --neutral-900: #0f172a;
+  --neutral-100: #f3f4f6;
+}
+
+/* Logo helpers */
+.ochokom-logo.mono path,
+.ochokom-logo.mono g {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.ochokom-logo.color-primary .primary-group path {
+  fill: var(--color-primary) !important;
 }

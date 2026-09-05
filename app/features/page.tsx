@@ -98,10 +98,10 @@ export default function Features() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="min-h-[50vh] flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900 py-20">
+        <section className="min-h-[50vh] flex items-center bg-white dark:bg-dark py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-4 text-gradient\">Mes Services & Expertise</h1>
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 text-primary">Mes Services & Expertise</h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto\">
               Découvrez l'ensemble des services que je propose pour transformer votre vision en réalité.
             </p>
@@ -116,12 +116,12 @@ export default function Features() {
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <Card key={index} className="group hover:border-primary border-2 border-transparent\">
-                  <div className="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform\">
-                    <Icon size={24} />
+                  <Card key={index} className="group border border-transparent">
+                  <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+                    <Icon size={20} />
                   </div>
-                  <h3 className="text-xl font-bold mb-2\">{feature.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4\">{feature.description}</p>
+                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm">{feature.description}</p>
                   <ul className="space-y-2\">
                     {feature.details.map((detail, i) => (
                       <li key={i} className="flex items-center space-x-2 text-sm text-gray-700 dark:text-gray-300\">

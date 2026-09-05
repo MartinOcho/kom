@@ -4,18 +4,18 @@ import { ArrowRight } from 'lucide-react';
 
 export default function CTASection() {
   return (
-    <section className="py-20 bg-gradient-to-r from-primary to-secondary">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-        <h2 className="text-4xl font-bold mb-4">
+    <section className="py-20 bg-primary text-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 className="text-3xl md:text-4xl font-semibold mb-4">
           Vous Avez un Projet en Tête ?
         </h2>
-        
-        <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+
+        <p className="text-lg opacity-90 mb-8 max-w-2xl mx-auto">
           Parlons de vos idées et découvrez comment je peux vous aider à les transformer en réalité.
         </p>
 
         <Link href="/contact">
-          <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary">
+          <Button size="lg" className="bg-white hover:bg-gray-100" style={{ color: 'var(--color-primary)' }}>
             Commençons !
             <ArrowRight className="ml-2" size={20} />
           </Button>

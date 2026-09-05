@@ -59,10 +59,10 @@ export default function Pricing() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="min-h-[50vh] flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900 py-20">
+      <section className="min-h-[50vh] flex items-center bg-white dark:bg-dark py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="text-center">
-            <h1 className="text-5xl font-bold mb-4 text-gradient">Tarification Flexible</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 text-primary">Tarification Flexible</h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Des plans adaptés à la taille et la complexité de votre projet.
             </p>
@@ -79,12 +79,12 @@ export default function Pricing() {
                 key={index}
                 className={`relative transition-all ${
                   plan.highlighted
-                    ? 'ring-2 ring-primary md:scale-105 md:shadow-2xl'
+                    ? 'ring-2 ring-primary shadow-sm'
                     : ''
                 }`}
               >
                 {plan.highlighted && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-primary to-secondary text-white px-4 py-1 rounded-full text-sm font-semibold">
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-md text-sm font-semibold">
                     Populaire
                   </div>
                 )}

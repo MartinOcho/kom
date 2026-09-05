@@ -6,7 +6,7 @@ import { Button, Badge } from '@/components/ui';
 
 export default function HeroSection() {
   return (
-    <section className="min-h-screen flex items-center bg-gradient-to-br from-white to-blue-50 dark:from-dark dark:to-gray-900">
+    <section className="min-h-[70vh] flex items-center bg-white dark:bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
@@ -15,9 +15,9 @@ export default function HeroSection() {
               <Badge variant="primary">Développeur Indépendant</Badge>
             </div>
             
-            <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug">
               Je crée des applications
-              <span className="text-gradient"> utiles et innovantes</span>
+              <span className="text-primary"> utiles et innovantes</span>
             </h1>
 
             <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -55,38 +55,37 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Visual */}
-          <div className="relative h-96 lg:h-full hidden lg:flex items-center justify-center">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-20 rounded-3xl blur-3xl"></div>
-            <div className="relative bg-gradient-to-br from-primary to-secondary rounded-3xl p-8 text-white shadow-2xl">
-              <div className="space-y-6">
+          {/* Right Visual — simplified */}
+          <div className="relative h-72 lg:h-full hidden lg:flex items-center justify-center">
+            <div className="relative bg-white/60 dark:bg-gray-800/60 rounded-2xl p-6 text-gray-900 dark:text-white shadow-sm w-full max-w-md">
+              <div className="space-y-4">
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                    <Zap size={24} />
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center">
+                    <Zap size={20} />
                   </div>
                   <div>
-                    <p className="font-semibold">Performances Optimales</p>
-                    <p className="text-sm opacity-90">Vitesse et stabilité garanties</p>
+                    <p className="font-semibold">Performances</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Vitesse et stabilité</p>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                    <Shield size={24} />
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center">
+                    <Shield size={20} />
                   </div>
                   <div>
-                    <p className="font-semibold">Sécurité Maximale</p>
-                    <p className="text-sm opacity-90">Protection de vos données</p>
+                    <p className="font-semibold">Sécurité</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Protection des données</p>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                    <Rocket size={24} />
+                  <div className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center">
+                    <Rocket size={20} />
                   </div>
                   <div>
                     <p className="font-semibold">Scalabilité</p>
-                    <p className="text-sm opacity-90">Croissance sans limites</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Croissance maîtrisée</p>
                   </div>
                 </div>
               </div>
