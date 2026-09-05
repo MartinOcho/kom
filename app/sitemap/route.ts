@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://ochokom.com';
 
 export async function GET() {
   const urls = ['/', '/about', '/contact', '/features', '/pricing'];
