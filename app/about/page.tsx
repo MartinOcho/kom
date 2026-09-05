@@ -48,9 +48,9 @@ export default function About() {
             </div>
 
             <div className="border-t border-gray-200 dark:border-gray-700 pt-12">
-              <h2 className="text-3xl font-bold mb-6 text-primary">OchoKom</h2>
+              <h2 className="text-3xl font-bold mb-6 text-primary">OchoKOM</h2>
               <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
-                <strong>OchoKom est un studio indépendant de création numérique</strong> spécialisé dans le développement d'applications et de solutions technologiques innovantes. Notre mission est de transformer des idées en produits fiables, élégants et utiles, en mettant l'accent sur la qualité, la simplicité et l'innovation.
+                <strong>OchoKOM est un studio indépendant de création numérique</strong> spécialisé dans le développement d'applications et de solutions technologiques innovantes. Notre mission est de transformer des idées en produits fiables, élégants et utiles, en mettant l'accent sur la qualité, la simplicité et l'innovation.
               </p>
             </div>
           </div>

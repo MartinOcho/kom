@@ -5,9 +5,9 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Martin Ocho - Développeur Indépendant | OchoKom',
+  title: 'Martin Ocho - Développeur Indépendant | OchoKOM',
   description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des plateformes web et des solutions technologiques à impact réel.',
-  keywords: ['Martin Ocho', 'développeur indépendant', 'développement web', 'applications mobiles', 'design UX/UI', 'OchoKom', 'freelance'],
+  keywords: ['Martin Ocho', 'développeur indépendant', 'développement web', 'applications mobiles', 'design UX/UI', 'OchoKOM', 'freelance'],
   authors: [{ name: 'Martin Ocho' }],
   icons: {
     icon: '/favicon.svg',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://ochokom.com',
-    title: 'Martin Ocho - Développeur Indépendant | OchoKom',
+    title: 'Martin Ocho - Développeur Indépendant | OchoKOM',
     description: 'Martin Ocho, développeur indépendant. Je crée des applications innovantes, des plateformes web et des solutions technologiques à impact réel.',
   },
 };
