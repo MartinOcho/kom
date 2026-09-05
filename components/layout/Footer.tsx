@@ -12,7 +12,7 @@ export default function Footer() {
           {/* Company Info */}
           <div>
             <div className="mb-4">
-              <OchoKOMLogo size={36} className="mono text-white" />
+              <OchoKOMLogo size={36} className="mono text-blue-500" />
             </div>
             <p className="text-gray-400 text-sm">
               Martin Ocho, développeur indépendant créant des solutions numériques innovantes, utiles et accessibles.

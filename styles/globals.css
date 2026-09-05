@@ -57,13 +57,10 @@ button {
   --neutral-100: #f3f4f6;
 }
 
-/* Logo helpers */
-.ochokom-logo.mono path,
-.ochokom-logo.mono g {
+/* Logo helpers: only recolor the dark-group when using mono mode in footer */
+.ochokom-logo.mono .dark-group path,
+.ochokom-logo.mono .dark-group g {
   fill: currentColor !important;
   stroke: none !important;
 }
 
-.ochokom-logo.color-primary .primary-group path {
-  fill: var(--color-primary) !important;
-}
