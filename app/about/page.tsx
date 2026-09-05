@@ -1,5 +1,6 @@
 import { SectionTitle, Card, Button } from '@/components/ui';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Code, Smartphone, Database, Zap, Layers, Shield } from 'lucide-react';
 
 export const metadata = {
@@ -38,10 +39,13 @@ export default function About() {
                   </p>
                 </div>
                 <div className="flex justify-center">
-                  <img 
-                    src="/martin-ocho.jpg" 
-                    alt="Martin Ocho" 
+                  <Image
+                    src="/martin-ocho.jpg"
+                    alt="Martin Ocho"
+                    width={420}
+                    height={420}
                     className="rounded-2xl shadow-lg w-full max-w-sm object-cover"
+                    priority
                   />
                 </div>
               </div>

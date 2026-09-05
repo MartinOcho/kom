@@ -182,3 +182,85 @@ OchoKOM - Solutions Digitales Innovantes
 ---
 
 **Note**: Ce projet est un starter template. N'hésitez pas à le personnaliser selon vos besoins.
+
+## 🧾 Documentation Technique et Opérations (Résumé des changements)
+
+Cette section décrit les opérations réalisées pendant l'audit et les améliorations de qualité appliquées — utile pour les développeurs et pour les déploiements.
+
+- Endpoint API `POST /api/contact` implémenté avec validation `zod` et persistance via `Prisma` (`ContactMessage`). Fallback en écriture locale `data/contacts.json` si la base est indisponible.
+- Middleware sécurité ajouté (`middleware.ts`) pour en-têtes HTTP (HSTS, CSP, X-Frame-Options, etc.).
+- Sitemap dynamique ajouté: `GET /sitemap.xml` (`app/sitemap/route.ts`).
+- `public/robots.txt` ajouté pointant vers le sitemap.
+- Accessibilité: lien "Aller au contenu" (`skip link`), attributs ARIA améliorés dans `Header`, et `aria-invalid` + `aria-describedby` sur le formulaire de contact.
+- Performance: police optimisée via `next/font` (Google `Inter`) et utilisation de `next/image` pour l'image de profil (`/about`).
+
+## ⚙️ Commandes utiles
+
+Installez les dépendances et démarrez le serveur:
+```bash
+npm install
+npm run dev
+```
+
+Type-check:
+```bash
+npx tsc --noEmit
+```
+
+Prisma (générer client, appliquer schéma, ouvrir studio):
+```bash
+npx prisma generate
+npx prisma db push        # synchronise le schéma sans reset
+# ou, pour migrations contrôlées:
+npx prisma migrate dev --name my_migration
+npx prisma studio --port 5555
+```
+
+Tests (si ajoutés):
+```bash
+# Exemples: jest, vitest selon configuration
+npm run test
+```
+
+## 🔤 Activer une police self-hosted (variable / locale)
+
+Si vous souhaitez self-héberger une police variable (ex: `Inter Variable`), procédez comme suit:
+
+1. Placez votre fichier variable (ex: `Inter-Variable.woff2`) dans `public/fonts/`.
+2. Décommentez ou ajoutez la configuration `next/font/local` dans `app/layout.tsx` et appliquez la classe CSS fournie.
+
+Exemple (snippet à placer dans `app/layout.tsx`):
+```ts
+// import localFont from 'next/font/local'
+// const interLocal = localFont({
+//   src: [{ path: '../../public/fonts/Inter-Variable.woff2', weight: '100 900', style: 'normal' }],
+//   variable: '--font-inter-local',
+//   display: 'swap',
+// })
+// <body className={`${interLocal.variable} ${inter.className}`}>
+```
+
+Remarque: pour des raisons de licences, n'ajoutez que des polices que vous êtes autorisé à héberger.
+
+## 🖼️ Optimisation des images
+
+- Utilisez `next/image` pour les images critiques (profil, illustrations) afin d'activer le lazy-loading, le redimensionnement et l'optimisation automatique.
+- Les icônes/favicons restent en `public/` et sont référencés via `<link>` dans `app/layout.tsx`.
+
+## 🔒 Sécurité et bonnes pratiques
+
+- Stocker les secrets dans un fichier `.env` (non versionné). Ex: `DATABASE_URL` pour Prisma.
+- Exécuter `npx prisma migrate dev` en environnement de développement; utiliser des migrations contrôlées en production.
+
+## 🔁 Choses à vérifier après déploiement
+
+- Variables d'environnement en CI/CD (DATABASE_URL, NEXT_PUBLIC_SITE_URL).
+- Accès au stockage de polices si self-hosted.
+- Configuration des en-têtes de sécurité côté hébergeur (certaines plateformes réécrivent CSP/HSTS).
+
+---
+
+Si vous voulez, je peux :
+- ajouter un script pour remplacer automatiquement les `<img>` restants par `next/image` (sécurité: manuel recommandé),
+- créer des tests d'intégration pour l'API `contact`,
+- préparer un workflow GitHub Actions pour build + tests + lint.

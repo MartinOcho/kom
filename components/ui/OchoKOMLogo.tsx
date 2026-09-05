@@ -1,11 +1,13 @@
 interface OchoKOMLogoProps {
   className?: string;
   size?: number;
+  title?: string;
 }
 
 export default function OchoKOMLogo({
   className = "",
   size = 48,
+  title,
 }: OchoKOMLogoProps) {
   return (
     <svg
@@ -14,7 +16,10 @@ export default function OchoKOMLogo({
       height={size}
       viewBox="0 0 1000 933.8"
       className={`ochokom-logo ${className}`}
+      role={title ? 'img' : undefined}
+      aria-label={title}
     >
+      {title ? <title>{title}</title> : null}
       <path
         fill="#CCE8EF"
         d="M712.5,652.6H307.8c-50.7,0-91.8-41.1-91.8-91.8V386.2c0-50.7,41.1-91.8,91.8-91.8h404.7  c50.7,0,91.8,41.1,91.8,91.8v174.6C804.3,611.5,763.2,652.6,712.5,652.6z"

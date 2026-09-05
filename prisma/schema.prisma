@@ -24,10 +24,22 @@ enum Role {
 }
 
 model Session {
-  id        String   @id
-  userId    String   @unique
+  id        String   @id @default(cuid())
+  userId    String
   expiresAt DateTime
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("sessions")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
 }

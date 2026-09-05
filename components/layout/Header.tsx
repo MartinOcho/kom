@@ -21,12 +21,12 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <OchoKOMLogo size={40} />
+          <Link href="/" className="flex items-center" aria-label="Accueil - OchoKOM">
+            <OchoKOMLogo size={40} title="OchoKOM - Martin Ocho" />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-8" role="navigation" aria-label="Navigation principale">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -52,6 +52,9 @@ export default function Header() {
           <button
             className="md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-controls="mobile-menu"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? 'Fermer le menu mobile' : 'Ouvrir le menu mobile'}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -59,8 +62,8 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden pb-4 border-t">
-            <nav className="flex flex-col space-y-2 pt-4">
+          <div className="md:hidden pb-4 border-t" id="mobile-menu" aria-hidden={!isMenuOpen}>
+            <nav className="flex flex-col space-y-2 pt-4" role="navigation" aria-label="Menu mobile">
               {navItems.map((item) => (
                 <Link
                   key={item.href}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import './layout.css';
 import '../styles/globals.css';
 import Header from '@/components/layout/Header';
@@ -28,6 +29,8 @@ export const metadata: Metadata = {
   },
 };
 
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
+
 export default function RootLayout({
   children,
 }: {
@@ -44,9 +47,12 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className="overflow-x-hidden">
+      <body className={`${inter.className} overflow-x-hidden`}>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 bg-white dark:bg-gray-900 px-3 py-2 rounded">
+          Aller au contenu
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>
