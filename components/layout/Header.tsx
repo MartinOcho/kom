@@ -70,7 +70,9 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            ref={button => (menuButtonRef.current = button)}
+            ref={(node) => {
+              menuButtonRef.current = node;
+            }}
             className="md:hidden p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-controls="mobile-menu"
