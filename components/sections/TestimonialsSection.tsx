@@ -48,7 +48,7 @@ export default function TestimonialsSection() {
         />
 
         {loading ? (
-          <div className="text-sm text-gray-600 dark:text-gray-400">
+          <div className="text-sm text-gray-600 dark:text-gray-400" role="status" aria-live="polite">
             Chargement des témoignages…
           </div>
         ) : testimonials.length === 0 ? (
@@ -56,13 +56,13 @@ export default function TestimonialsSection() {
             Aucun témoignage n’est encore publié. Vous pouvez en ajouter via l’API backend ou via la base de données du site.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8" aria-busy={loading}>
             {testimonials.map((testimonial) => (
               <Card key={testimonial.id}>
                 <div className="flex items-center space-x-2 mb-4">
                   <div className="flex items-center">
                     {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} size={16} className="text-accent" />
+                      <Star key={i} size={16} className="text-accent" aria-hidden={true} />
                     ))}
                   </div>
                   {testimonial.company && (

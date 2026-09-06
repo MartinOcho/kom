@@ -92,7 +92,7 @@ export default function ContactForm() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
           <Card>
             <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-              <Mail size={24} />
+              <Mail size={24} aria-hidden={true} />
             </div>
             <h3 className="text-xl font-bold mb-2">Email</h3>
             <a href="mailto:martin@ochokom.com" className="text-primary hover:underline">
@@ -102,7 +102,7 @@ export default function ContactForm() {
 
           <Card>
             <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-              <Phone size={24} />
+              <Phone size={24} aria-hidden={true} />
             </div>
             <h3 className="text-xl font-bold mb-2">Téléphone</h3>
             <a href="tel:+243859528579" className="text-primary hover:underline">
@@ -112,7 +112,7 @@ export default function ContactForm() {
 
           <Card>
             <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-              <MapPin size={24} />
+              <MapPin size={24} aria-hidden={true} />
             </div>
             <h3 className="text-xl font-bold mb-2">Localisation</h3>
             <p className="text-gray-600 dark:text-gray-400">
@@ -124,14 +124,14 @@ export default function ContactForm() {
         <div className="max-w-2xl mx-auto">
           <Card>
             {status === 'success' && (
-              <div className="mb-6 p-4 bg-green-100 text-green-800 rounded-lg flex items-center space-x-2">
-                <MessageSquare size={20} />
+              <div className="mb-6 p-4 bg-green-100 text-green-800 rounded-lg flex items-center space-x-2" role="status" aria-live="polite">
+                <MessageSquare size={20} aria-hidden={true} />
                 <span>Merci ! J'ai reçu votre message et vous répondrai rapidement.</span>
               </div>
             )}
 
             {status === 'error' && (
-              <div className="mb-6 p-4 bg-red-100 text-red-800 rounded-lg">{errorMsg}</div>
+              <div className="mb-6 p-4 bg-red-100 text-red-800 rounded-lg" role="alert" aria-live="assertive">{errorMsg}</div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -173,8 +173,9 @@ export default function ContactForm() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Téléphone (optionnel)</label>
+                  <label htmlFor="phone" className="block text-sm font-medium mb-2">Téléphone (optionnel)</label>
                   <input
+                    id="phone"
                     type="tel"
                     name="phone"
                     value={formData.phone}

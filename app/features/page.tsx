@@ -30,7 +30,7 @@ const features = [
     icon: Smartphone,
     title: 'Applications Mobiles',
     description: 'Développement d\'applications natives et cross-platform pour iOS et Android.',
-    details: ['React Native', 'Architecture robuste', 'Interfaces intuitives', 'Offline support'],
+    details: ["Flutter","SwiftUI", 'Kotlin Jetpack Compose', 'Architecture robuste', 'Interfaces intuitives', 'Offline support'],
   },
   {
     icon: Palette,

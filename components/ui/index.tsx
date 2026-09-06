@@ -7,16 +7,18 @@ export function Button({
   variant = 'primary',
   size = 'md',
   className = '',
+  href,
   ...props
 }: {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  href?: string;
   [key: string]: any;
 }) {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2';
+    'inline-flex items-center justify-center font-medium rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
 
   const variants = {
     primary: 'bg-primary text-white hover:bg-opacity-95 focus:ring-primary',
@@ -31,11 +33,18 @@ export function Button({
     lg: 'px-6 py-2.5 text-lg',
   };
 
+  const classNames = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
+
+  if (href) {
+    return (
+      <a href={href} className={classNames} {...props}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <button
-      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
-      {...props}
-    >
+    <button className={classNames} {...props}>
       {children}
     </button>
   );

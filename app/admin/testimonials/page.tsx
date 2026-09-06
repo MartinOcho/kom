@@ -105,8 +105,9 @@ export default function AdminTestimonialsPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium mb-2">Nom</label>
+              <label htmlFor="testimonial-name" className="block text-sm font-medium mb-2">Nom</label>
               <input
+                id="testimonial-name"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
@@ -117,8 +118,9 @@ export default function AdminTestimonialsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium mb-2">Entreprise</label>
+                <label htmlFor="testimonial-company" className="block text-sm font-medium mb-2">Entreprise</label>
                 <input
+                  id="testimonial-company"
                   name="company"
                   value={form.company}
                   onChange={handleChange}
@@ -128,8 +130,9 @@ export default function AdminTestimonialsPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2">Rôle</label>
+                <label htmlFor="testimonial-role" className="block text-sm font-medium mb-2">Rôle</label>
                 <input
+                  id="testimonial-role"
                   name="role"
                   value={form.role}
                   onChange={handleChange}
@@ -140,8 +143,9 @@ export default function AdminTestimonialsPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">Note</label>
+              <label htmlFor="testimonial-rating" className="block text-sm font-medium mb-2">Note</label>
               <select
+                id="testimonial-rating"
                 name="rating"
                 value={form.rating}
                 onChange={handleChange}
@@ -156,8 +160,9 @@ export default function AdminTestimonialsPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">Témoignage</label>
+              <label htmlFor="testimonial-content" className="block text-sm font-medium mb-2">Témoignage</label>
               <textarea
+                id="testimonial-content"
                 name="content"
                 value={form.content}
                 onChange={handleChange}

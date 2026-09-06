@@ -25,17 +25,13 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact">
-                <Button size="lg">
-                  Parlons de votre projet
-                  <ArrowRight className="ml-2" size={20} />
-                </Button>
-              </Link>
-              <Link href="/about">
-                <Button variant="outline" size="lg">
-                  En savoir plus
-                </Button>
-              </Link>
+              <Button href="/contact" size="lg" className="inline-flex items-center">
+                Parlons de votre projet
+                <ArrowRight className="ml-2" size={20} aria-hidden={true} />
+              </Button>
+              <Button href="/about" variant="outline" size="lg">
+                En savoir plus
+              </Button>
             </div>
 
             <div className="pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400">

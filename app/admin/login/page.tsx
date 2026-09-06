@@ -46,8 +46,9 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium mb-2">Mot de passe</label>
+            <label htmlFor="admin-password" className="block text-sm font-medium mb-2">Mot de passe</label>
             <input
+              id="admin-password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}

@@ -48,6 +48,13 @@ button {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* CSS variables for a restrained palette */
 :root {
   --color-primary:  #0b5fff; /* keep one strong primary */

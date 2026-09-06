@@ -49,7 +49,7 @@ export default function FeaturesSection() {
             return (
                 <Card key={index} className="group border border-transparent">
                 <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-                  <Icon size={20} />
+                  <Icon size={20} aria-hidden={true} />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">{feature.description}</p>

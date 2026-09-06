@@ -1,18 +1,38 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import OchoKOMLogo from '@/components/ui/OchoKOMLogo';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const menu = mobileMenuRef.current;
+    const firstLink = menu?.querySelector('a');
+    (firstLink as HTMLElement | null)?.focus?.();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isMenuOpen]);
 
   const navItems = [
     { href: '/', label: 'Accueil' },
     { href: '/about', label: 'À Propos' },
     { href: '/features', label: 'Services' },
-    { href: '/pricing', label: 'Tarifs' },
+    // Pricing page temporarily removed
     { href: '/contact', label: 'Contact' },
   ];
 
@@ -44,27 +64,28 @@ export default function Header() {
               href="/contact"
               className="px-4 py-2 bg-primary text-white rounded-md hover:bg-opacity-95 transition-colors"
             >
-              Contact
+              Commencer
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
+            ref={button => (menuButtonRef.current = button)}
+            className="md:hidden p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-controls="mobile-menu"
             aria-expanded={isMenuOpen}
             aria-label={isMenuOpen ? 'Fermer le menu mobile' : 'Ouvrir le menu mobile'}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={24} aria-hidden={true} /> : <Menu size={24} aria-hidden={true} />}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden pb-4 border-t" id="mobile-menu" aria-hidden={!isMenuOpen}>
+          <div ref={mobileMenuRef} className="md:hidden pb-4 border-t" id="mobile-menu" aria-hidden={!isMenuOpen}>
             <nav className="flex flex-col space-y-2 pt-4" role="navigation" aria-label="Menu mobile">
-              {navItems.map((item) => (
+              {navItems.map((item, idx) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -77,6 +98,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-95 transition-colors text-sm font-medium"
+                onClick={() => setIsMenuOpen(false)}
               >
                 Contact
               </Link>
@@ -87,3 +109,4 @@ export default function Header() {
     </header>
   );
 }
+
