@@ -1,8 +1,8 @@
 export const ADMIN_SESSION_COOKIE = 'ochokom_admin_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 
-function getSecret(): string {
-  return process.env.ADMIN_SESSION_SECRET || 'change-this-secret';
+function getSecret(): string | undefined {
+  return process.env.ADMIN_SESSION_SECRET;
 }
 
 function bytesToHex(bytes: Uint8Array): string {
