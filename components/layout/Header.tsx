@@ -102,7 +102,7 @@ export default function Header() {
                 className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-95 transition-colors text-sm font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Contact
+                Commencer
               </Link>
             </nav>
           </div>
