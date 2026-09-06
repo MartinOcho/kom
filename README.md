@@ -185,7 +185,7 @@ OchoKOM - Solutions Digitales Innovantes
 
 ## 🧾 Documentation Technique et Opérations (Résumé des changements)
 
-Cette section décrit les opérations réalisées pendant l'audit et les améliorations de qualité appliquées — utile pour les développeurs et pour les déploiements.
+Cette section décrit les opérations réalisées pendant l'audit et les améliorations de qualité appliquées - utile pour les développeurs et pour les déploiements.
 
 - Endpoint API `POST /api/contact` implémenté avec validation `zod` et persistance via `Prisma` (`ContactMessage`). Fallback en écriture locale `data/contacts.json` si la base est indisponible.
 - Middleware sécurité ajouté (`middleware.ts`) pour en-têtes HTTP (HSTS, CSP, X-Frame-Options, etc.).

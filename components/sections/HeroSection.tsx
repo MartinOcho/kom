@@ -39,7 +39,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Visual — simplified */}
+          {/* Right Visual - simplified */}
           <div className="relative h-72 lg:h-full hidden lg:flex items-center justify-center">
             <div className="relative bg-white/60 dark:bg-gray-800/60 rounded-2xl p-6 text-gray-900 dark:text-white shadow-sm w-full max-w-md">
               <div className="space-y-4">

@@ -40,7 +40,7 @@ export default function About() {
                 </div>
                 <div className="flex justify-center">
                   <Image
-                    src="/martin-ocho.jpg"
+                    src="/martin-ocho.webp"
                     alt="Martin Ocho"
                     width={420}
                     height={420}

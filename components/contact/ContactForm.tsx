@@ -89,37 +89,6 @@ export default function ContactForm() {
   return (
     <section className="py-20 bg-white dark:bg-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-          <Card>
-            <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-              <Mail size={24} aria-hidden={true} />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Email</h3>
-            <a href="mailto:martin@ochokom.com" className="text-primary hover:underline">
-              martin@ochokom.com
-            </a>
-          </Card>
-
-          <Card>
-            <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-              <Phone size={24} aria-hidden={true} />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Téléphone</h3>
-            <a href="tel:+243859528579" className="text-primary hover:underline">
-              +243 859 528 579
-            </a>
-          </Card>
-
-          <Card>
-            <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
-              <MapPin size={24} aria-hidden={true} />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Localisation</h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Disponible pour des projets distants
-            </p>
-          </Card>
-        </div>
 
         <div className="max-w-2xl mx-auto">
           <Card>
@@ -181,7 +150,7 @@ export default function ContactForm() {
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-800"
-                    placeholder="+243 859 528 579"
+                    placeholder="+123 456 789 012"
                   />
                 </div>
 
@@ -231,6 +200,37 @@ export default function ContactForm() {
                 {status === 'loading' ? 'Envoi en cours...' : 'Envoyer le Message'}
               </Button>
             </form>
+          </Card>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+          <Card>
+            <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+              <Mail size={24} aria-hidden={true} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Email</h3>
+            <a href="mailto:martin@ochokom.com" className="text-primary hover:underline">
+              martin@ochokom.com
+            </a>
+          </Card>
+
+          <Card>
+            <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+              <Phone size={24} aria-hidden={true} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Téléphone</h3>
+            <a href="tel:+243859528579" className="text-primary hover:underline">
+              +243 859 528 579
+            </a>
+          </Card>
+
+          <Card>
+            <div className="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-primary mb-4">
+              <MapPin size={24} aria-hidden={true} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Localisation</h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Disponible pour des projets distants
+            </p>
           </Card>
         </div>
       </div>

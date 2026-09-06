@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ReactNode } from 'react';
 
 export { default as OchoKOMLogo } from './OchoKOMLogo';
@@ -37,9 +38,9 @@ export function Button({
 
   if (href) {
     return (
-      <a href={href} className={classNames} {...props}>
+      <Link href={href} className={classNames} {...props}>
         {children}
-      </a>
+      </Link>
     );
   }
 
