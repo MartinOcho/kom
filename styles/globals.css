@@ -70,4 +70,6 @@ button {
   fill: currentColor !important;
   stroke: none !important;
 }
-
+svg {
+  fill-rule: evenodd;
+}

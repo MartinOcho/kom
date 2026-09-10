@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ExternalLink, Menu, X } from 'lucide-react';
 import OchoKOMLogo from '@/components/ui/OchoKOMLogo';
 
 export default function Header() {
@@ -56,6 +56,15 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
+            <a
+              href="https://ochoapp.ochokom.com/users/ocho_martin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
+            >
+              OchoApp
+              <ExternalLink size={14} aria-hidden={true} />
+            </a>
           </nav>
 
           {/* CTA Button */}
@@ -97,6 +106,16 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href="https://ochoapp.ochokom.com/users/ocho_martin"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-900 rounded"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                OchoApp
+                <ExternalLink size={14} aria-hidden={true} />
+              </a>
               <Link
                 href="/contact"
                 className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-95 transition-colors text-sm font-medium"

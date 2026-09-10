@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import OchoKOMLogo from '@/components/ui/OchoKOMLogo';
+import SocialLinks from '@/components/ui/SocialLinks';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
@@ -39,6 +40,12 @@ export default function Footer() {
               <li><Link href="/features" className="hover:text-white transition">UX/UI</Link></li>
               <li><Link href="/contact" className="hover:text-white transition">Accompagnement</Link></li>
             </ul>
+          </div>
+
+          {/* Social links */}
+          <div>
+            <h4 className="font-semibold mb-4">Réseaux</h4>
+            <SocialLinks />
           </div>
 
           {/* Contact */}

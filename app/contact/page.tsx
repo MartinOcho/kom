@@ -1,4 +1,5 @@
  import ContactForm from '@/components/contact/ContactForm';
+import SocialLinks from '@/components/ui/SocialLinks';
 
 export const metadata = {
   title: 'Contactez Martin Ocho | Projet web et application',
@@ -20,6 +21,16 @@ export default function Contact() {
       </section>
 
       <ContactForm />
+
+      <section className="py-16 bg-white dark:bg-dark">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4 text-primary">Retrouvez-moi en ligne</h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-8">
+            Suivez mes projets et mes actualités sur mes réseaux sociaux.
+          </p>
+          <SocialLinks className="justify-center" />
+        </div>
+      </section>
 
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
