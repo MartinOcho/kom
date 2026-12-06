@@ -6,6 +6,7 @@ import prisma from '@/lib/prisma';
 
 type Project = {
   id: string;
+  slug: string;
   title: string;
   description: string;
   imageUrl: string | null;
@@ -24,6 +25,7 @@ export default async function ProjectsSection() {
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
+        slug: true,
         title: true,
         description: true,
         imageUrl: true,
@@ -88,7 +90,7 @@ export default async function ProjectsSection() {
                 )}
                 <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
                   <Link
-                    href={`/projets/${project.id}`}
+                    href={`/projets/${project.slug}`}
                     className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                   >
                     Aperçu du projet

@@ -31,6 +31,30 @@ const updateProjectSchema = projectSchema.extend({
 
 type ProjectData = z.infer<typeof projectSchema>;
 
+function slugify(value: string) {
+  const slug = value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  return slug || 'projet';
+}
+
+async function createUniqueProjectSlug(title: string) {
+  const baseSlug = slugify(title);
+  let slug = baseSlug;
+  let suffix = 2;
+
+  while (await prisma.project.findUnique({ where: { slug }, select: { id: true } })) {
+    slug = `${baseSlug}-${suffix}`;
+    suffix += 1;
+  }
+
+  return slug;
+}
+
 function toProjectData(data: ProjectData) {
   return {
     ...data,
@@ -72,7 +96,10 @@ export async function POST(request: Request) {
   }
 
   const project = await prisma.project.create({
-    data: toProjectData(parsed.data),
+    data: {
+      ...toProjectData(parsed.data),
+      slug: await createUniqueProjectSlug(parsed.data.title),
+    },
   });
 
   return NextResponse.json({ project }, { status: 201 });

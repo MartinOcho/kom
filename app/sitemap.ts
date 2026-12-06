@@ -19,13 +19,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const projects = await prisma.project.findMany({
       where: { isPublished: true },
-      select: { id: true },
+      select: { slug: true },
     });
 
     return [
       ...staticRoutes,
       ...projects.map((project) => ({
-        url: `${baseUrl}/projets/${project.id}`,
+        url: `${baseUrl}/projets/${project.slug}`,
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),

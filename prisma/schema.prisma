@@ -59,6 +59,7 @@ model Testimonial {
 
 model Project {
   id           String   @id @default(cuid())
+  slug         String   @unique
   title        String
   description  String
   imageUrl     String?

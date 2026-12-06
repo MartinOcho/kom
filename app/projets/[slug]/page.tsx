@@ -9,14 +9,15 @@ import prisma from '@/lib/prisma';
 export const dynamic = 'force-dynamic';
 
 type ProjectPageProps = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 };
 
-const getPublishedProject = cache((id: string) =>
+const getPublishedProject = cache((slug: string) =>
   prisma.project.findFirst({
-    where: { id, isPublished: true },
+    where: { isPublished: true, OR: [{ slug }, { id: slug }] },
     select: {
       id: true,
+      slug: true,
       title: true,
       description: true,
       imageUrl: true,
@@ -28,8 +29,8 @@ const getPublishedProject = cache((id: string) =>
 );
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const project = await getPublishedProject(id);
+  const { slug } = await params;
+  const project = await getPublishedProject(slug);
 
   if (!project) {
     return {
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     title: project.title,
     description: project.description,
     alternates: {
-      canonical: `/projets/${id}`,
+      canonical: `/projets/${project.slug}`,
     },
     openGraph: {
       title: project.title,
@@ -53,8 +54,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { id } = await params;
-  const project = await getPublishedProject(id);
+  const { slug } = await params;
+  const project = await getPublishedProject(slug);
 
   if (!project) notFound();
 
@@ -80,6 +81,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
+        )}
+
+        {project.projectUrl && (
+          <section className="mb-10" aria-labelledby="project-preview-heading">
+            <h2 id="project-preview-heading" className="mb-4 text-xl font-semibold">
+              Aperçu du site
+            </h2>
+            <div className="aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-800">
+              <iframe
+                src={project.projectUrl}
+                title={`Aperçu du site ${project.title}`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                sandbox="allow-forms allow-popups allow-scripts"
+                className="h-full w-full border-0"
+              />
+            </div>
+          </section>
         )}
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
