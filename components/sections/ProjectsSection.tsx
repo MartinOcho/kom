@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Card, SectionTitle } from '@/components/ui';
 
 type Project = {
@@ -63,7 +63,7 @@ export default function ProjectsSection() {
         {status === 'ready' && projects.length > 0 && (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
-              <Card key={project.id}>
+              <Card key={project.id} className="flex h-full flex-col">
                 {project.imageUrl && (
                   <img
                     src={project.imageUrl}
@@ -81,7 +81,7 @@ export default function ProjectsSection() {
                   />
                 )}
                 <h3 className="mb-3 text-xl font-semibold">{project.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{project.description}</p>
+                <p className="flex-1 text-gray-600 dark:text-gray-400">{project.description}</p>
                 {project.technologies.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
                     {project.technologies.map((technology, index) => (
@@ -91,17 +91,26 @@ export default function ProjectsSection() {
                     ))}
                   </ul>
                 )}
-                {project.projectUrl && (
+                <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
                   <Link
-                    href={project.projectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-block font-medium text-primary hover:underline"
+                    href={`/projets/${project.id}`}
+                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                   >
-                    Voir le projet
-                    <ExternalLink size={16} className="ml-1 inline" aria-hidden="true" />
+                    Aperçu du projet
+                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                )}
+                  {project.projectUrl && (
+                    <a
+                      href={project.projectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-primary hover:underline dark:text-gray-400 dark:hover:text-primary"
+                    >
+                      Visiter le site
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </Card>
             ))}
           </div>
