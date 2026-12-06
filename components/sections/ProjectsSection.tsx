@@ -1,9 +1,8 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Card, SectionTitle } from '@/components/ui';
+import prisma from '@/lib/prisma';
 
 type Project = {
   id: string;
@@ -15,68 +14,64 @@ type Project = {
   technologies: string[];
 };
 
-export default function ProjectsSection() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+export default async function ProjectsSection() {
+  let projects: Project[] = [];
+  let hasError = false;
 
-  useEffect(() => {
-    let active = true;
-
-    fetch('/api/projects')
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Impossible de charger les projets.');
-        return response.json();
-      })
-      .then((data: { projects: Project[] }) => {
-        if (!active) return;
-        setProjects(data.projects);
-        setStatus('ready');
-      })
-      .catch(() => {
-        if (active) setStatus('error');
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  try {
+    projects = await prisma.project.findMany({
+      where: { isPublished: true },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        imageUrl: true,
+        logoUrl: true,
+        projectUrl: true,
+        technologies: true,
+      },
+    });
+  } catch (error) {
+    console.error('Impossible de charger les projets publiés.', error);
+    hasError = true;
+  }
 
   return (
     <section id="projects" className="bg-gray-50 py-20 dark:bg-gray-900">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle title="Réalisations" subtitle="Une sélection de projets présentés par Martin Ocho." />
 
-        {status === 'loading' && (
-          <p className="text-center text-gray-600 dark:text-gray-400" role="status">Chargement des projets…</p>
-        )}
-        {status === 'error' && (
+        {hasError && (
           <p className="text-center text-red-700 dark:text-red-300" role="alert">
             Les projets ne peuvent pas être chargés pour le moment.
           </p>
         )}
-        {status === 'ready' && projects.length === 0 && (
+        {!hasError && projects.length === 0 && (
           <p className="text-center text-gray-600 dark:text-gray-400">
             Aucun projet n’est publié pour le moment.
           </p>
         )}
 
-        {status === 'ready' && projects.length > 0 && (
+        {!hasError && projects.length > 0 && (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <Card key={project.id} className="flex h-full flex-col">
                 {project.imageUrl && (
-                  <img
+                  <Image
                     src={project.imageUrl}
                     alt={`Image du projet ${project.title}`}
-                    loading="lazy"
+                    width={1200}
+                    height={675}
                     className="mb-5 aspect-video w-full rounded-md object-cover"
                   />
                 )}
                 {project.logoUrl && (
-                  <img
+                  <Image
                     src={project.logoUrl}
                     alt={`Logo de ${project.title}`}
-                    loading="lazy"
+                    width={48}
+                    height={48}
                     className="mb-4 h-12 w-12 rounded-md object-contain"
                   />
                 )}

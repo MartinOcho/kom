@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { ADMIN_SESSION_COOKIE, validateAdminSessionToken } from '@/lib/admin-session';
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginRoute = pathname === '/admin/login';
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
@@ -11,7 +11,12 @@ export async function middleware(request: NextRequest) {
     const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
     if (!(await validateAdminSessionToken(token))) {
       const loginUrl = new URL('/admin/login', request.url);
-      return NextResponse.redirect(loginUrl);
+      const redirectResponse = NextResponse.redirect(loginUrl);
+      redirectResponse.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+      redirectResponse.headers.set('X-Content-Type-Options', 'nosniff');
+      redirectResponse.headers.set('X-Frame-Options', 'SAMEORIGIN');
+      redirectResponse.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+      return redirectResponse;
     }
   }
 
@@ -31,6 +36,7 @@ export async function middleware(request: NextRequest) {
 
   // Referrer policy
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
   // Content Security Policy - minimal starter
   const csp = [

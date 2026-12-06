@@ -1,6 +1,9 @@
 export const metadata = {
   title: 'À propos',
   description: 'Présentation de Martin Ocho et de son activité indépendante OchoKOM.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 export default function AboutPage() {

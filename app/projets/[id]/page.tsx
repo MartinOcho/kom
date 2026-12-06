@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
@@ -40,6 +41,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projets/${id}`,
+    },
     openGraph: {
       title: project.title,
       description: project.description,
@@ -67,12 +71,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {project.imageUrl && (
           <div className="relative mb-10 aspect-video overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
-            <img
+            <Image
               src={project.imageUrl}
               alt={`Aperçu du projet ${project.title}`}
               width={1200}
               height={675}
-              fetchPriority="high"
+              priority
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
@@ -85,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </p>
             <div className="mb-5 flex items-center gap-4">
               {project.logoUrl && (
-                <img
+                <Image
                   src={project.logoUrl}
                   alt={`Logo de ${project.title}`}
                   width={64}

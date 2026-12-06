@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ImageIcon, Link as LinkIcon, Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import { Button, Card } from '@/components/ui';
 
@@ -303,11 +304,12 @@ export default function AdminProjectsPage() {
                 >
                   <div className="flex items-start gap-3">
                     {project.logoUrl || project.imageUrl ? (
-                      <img
+                      <Image
                         src={project.logoUrl || project.imageUrl || ''}
                         alt=""
                         aria-hidden="true"
-                        loading="lazy"
+                        width={48}
+                        height={48}
                         className="h-12 w-12 shrink-0 rounded-md bg-gray-100 object-contain dark:bg-gray-700"
                       />
                     ) : (
