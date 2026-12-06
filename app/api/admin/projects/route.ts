@@ -25,6 +25,21 @@ const projectSchema = z.object({
   isPublished: z.boolean(),
 });
 
+const updateProjectSchema = projectSchema.extend({
+  id: z.string().min(1),
+});
+
+type ProjectData = z.infer<typeof projectSchema>;
+
+function toProjectData(data: ProjectData) {
+  return {
+    ...data,
+    imageUrl: data.imageUrl || null,
+    logoUrl: data.logoUrl || null,
+    projectUrl: data.projectUrl || null,
+  };
+}
+
 async function isAdmin() {
   const cookieStore = await cookies();
   return validateAdminSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
@@ -57,15 +72,44 @@ export async function POST(request: Request) {
   }
 
   const project = await prisma.project.create({
-    data: {
-      ...parsed.data,
-      imageUrl: parsed.data.imageUrl || null,
-      logoUrl: parsed.data.logoUrl || null,
-      projectUrl: parsed.data.projectUrl || null,
-    },
+    data: toProjectData(parsed.data),
   });
 
   return NextResponse.json({ project }, { status: 201 });
+}
+
+export async function PATCH(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Données JSON invalides.' }, { status: 400 });
+  }
+
+  const parsed = updateProjectSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Vérifiez les informations du projet.' }, { status: 400 });
+  }
+
+  const { id, ...data } = parsed.data;
+  const existingProject = await prisma.project.findUnique({
+    where: { id },
+    select: { id: true },
+  });
+  if (!existingProject) {
+    return NextResponse.json({ error: 'Projet introuvable.' }, { status: 404 });
+  }
+
+  const project = await prisma.project.update({
+    where: { id },
+    data: toProjectData(data),
+  });
+
+  return NextResponse.json({ project });
 }
 
 export async function DELETE(request: Request) {

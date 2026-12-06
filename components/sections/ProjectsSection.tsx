@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ExternalLink } from 'lucide-react';
 import { Card, SectionTitle } from '@/components/ui';
 
 type Project = {
@@ -98,6 +99,7 @@ export default function ProjectsSection() {
                     className="mt-5 inline-block font-medium text-primary hover:underline"
                   >
                     Voir le projet
+                    <ExternalLink size={16} className="ml-1 inline" aria-hidden="true" />
                   </Link>
                 )}
               </Card>
