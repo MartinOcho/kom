@@ -19,11 +19,6 @@ const socialLinks = [
     href: 'https://www.youtube.com/@ochokom',
     icon: 'youtube',
   },
-  {
-    name: 'OchoApp',
-    href: 'https://ochoapp.ochokom.com/users/ocho_martin',
-    icon: 'ochoapp',
-  },
 ];
 
 function SocialIcon({ name }: { name: string }) {
@@ -59,11 +54,7 @@ function SocialIcon({ name }: { name: string }) {
     );
   }
 
-  return (
-    <svg viewBox="90 62 220 232" aria-hidden="true" className="h-4 w-4 fill-none stroke-current">
-      <path strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" d="M200 178c-49-49-73-98 0-98s49 49 0 98-73 98 0 98 49-49 0-98Z" />
-    </svg>
-  );
+  return null;
 }
 
 export default function SocialLinks({ className = '' }: { className?: string }) {

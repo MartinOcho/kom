@@ -1,8 +1,12 @@
 export const ADMIN_SESSION_COOKIE = 'ochokom_admin_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 
-function getSecret(): string | undefined {
-  return process.env.ADMIN_SESSION_SECRET;
+function getSecret(): string {
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error('ADMIN_SESSION_SECRET must contain at least 32 characters.');
+  }
+  return secret;
 }
 
 function bytesToHex(bytes: Uint8Array): string {
@@ -48,6 +52,7 @@ export async function createAdminSessionToken(): Promise<string> {
 
 export async function validateAdminSessionToken(token?: string): Promise<boolean> {
   if (!token) return false;
+  if (!process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32) return false;
 
   const parts = token.split('.');
   if (parts.length !== 2) return false;

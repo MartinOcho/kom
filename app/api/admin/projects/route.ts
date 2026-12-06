@@ -1,0 +1,87 @@
+import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { z } from 'zod';
+import prisma from '@/lib/prisma';
+import { ADMIN_SESSION_COOKIE, validateAdminSessionToken } from '@/lib/admin-session';
+
+export const dynamic = 'force-dynamic';
+
+const projectAssetUrl = z.string().trim().max(500).refine((value) => {
+  if (value.startsWith('/') && !value.startsWith('//')) return true;
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}).optional().or(z.literal(''));
+
+const projectSchema = z.object({
+  title: z.string().trim().min(2).max(120),
+  description: z.string().trim().min(1).max(2000),
+  imageUrl: projectAssetUrl,
+  logoUrl: projectAssetUrl,
+  projectUrl: z.string().url().max(500).refine((value) => /^https?:\/\//i.test(value)).optional().or(z.literal('')),
+  technologies: z.array(z.string().trim().min(1).max(40)).max(12),
+  isPublished: z.boolean(),
+});
+
+async function isAdmin() {
+  const cookieStore = await cookies();
+  return validateAdminSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
+}
+
+export async function GET() {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 });
+  }
+
+  const projects = await prisma.project.findMany({ orderBy: { createdAt: 'desc' } });
+  return NextResponse.json({ projects });
+}
+
+export async function POST(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Données JSON invalides.' }, { status: 400 });
+  }
+
+  const parsed = projectSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Vérifiez les informations du projet.' }, { status: 400 });
+  }
+
+  const project = await prisma.project.create({
+    data: {
+      ...parsed.data,
+      imageUrl: parsed.data.imageUrl || null,
+      logoUrl: parsed.data.logoUrl || null,
+      projectUrl: parsed.data.projectUrl || null,
+    },
+  });
+
+  return NextResponse.json({ project }, { status: 201 });
+}
+
+export async function DELETE(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 });
+  }
+
+  const id = new URL(request.url).searchParams.get('id');
+  if (!id) {
+    return NextResponse.json({ error: 'Identifiant de projet requis.' }, { status: 400 });
+  }
+
+  const result = await prisma.project.deleteMany({ where: { id } });
+  if (result.count === 0) {
+    return NextResponse.json({ error: 'Projet introuvable.' }, { status: 404 });
+  }
+
+  return NextResponse.json({ ok: true });
+}

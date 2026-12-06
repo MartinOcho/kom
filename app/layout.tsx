@@ -8,12 +8,12 @@ import Footer from '@/components/layout/Footer';
 export const metadata: Metadata = {
   metadataBase: new URL('https://ochokom.com'),
   title: {
-    default: 'Martin Ocho | Développeur web freelance & solutions numériques',
-    template: '%s | Martin Ocho',
+    default: 'OchoKOM | Portfolio',
+    template: '%s | OchoKOM',
   },
-  description: 'Développeur web freelance spécialisé dans les sites, applications et interfaces web fiables, utiles et conçus pour des projets concrets.',
-  keywords: ['Martin Ocho', 'développeur web freelance', 'développement web', 'applications web', 'design UX/UI', 'OchoKOM', 'freelance', 'site vitrine', 'application web'],
-  authors: [{ name: 'Martin Ocho' }],
+  description: 'Portfolio et présentation de l’entreprise OchoKOM.',
+  keywords: ['OchoKOM', 'portfolio'],
+  authors: [{ name: 'OchoKOM' }],
   robots: {
     index: true,
     follow: true,
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://ochokom.com',
-    title: 'Martin Ocho | Développeur indépendant & solutions web',
-    description: 'Développeur indépendant spécialisé dans les applications web, la conception d’interfaces et la transformation digitale de projets concrets.',
+    title: 'OchoKOM | Portfolio',
+    description: 'Portfolio et présentation de l’entreprise OchoKOM.',
     siteName: 'OchoKOM',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Martin Ocho | Développeur indépendant & solutions web',
-    description: 'Développeur indépendant spécialisé dans les applications web, la conception d’interfaces et la transformation digitale de projets concrets.',
+    title: 'OchoKOM | Portfolio',
+    description: 'Portfolio et présentation de l’entreprise OchoKOM.',
   },
 };
 

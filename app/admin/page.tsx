@@ -7,7 +7,7 @@ export default async function AdminPage() {
   const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
 
   if (await validateAdminSessionToken(token)) {
-    redirect('/admin/testimonials');
+    redirect('/admin/projects');
   }
 
   redirect('/admin/login');

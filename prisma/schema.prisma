@@ -56,3 +56,17 @@ model Testimonial {
 
   @@map("testimonials")
 }
+
+model Project {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  imageUrl     String?
+  logoUrl      String?
+  projectUrl   String?
+  technologies String[] @default([])
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@map("projects")
+}

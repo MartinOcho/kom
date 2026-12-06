@@ -6,6 +6,7 @@ import { Button, Card } from '@/components/ui';
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -19,7 +20,7 @@ export default function AdminLoginPage() {
       const response = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ identifier, password }),
       });
 
       const json = await response.json();
@@ -30,7 +31,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push('/admin/testimonials');
+      router.push('/admin/projects');
       router.refresh();
     } catch {
       setError('Impossible de se connecter pour le moment.');
@@ -46,10 +47,23 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
+            <label htmlFor="admin-identifier" className="block text-sm font-medium mb-2">E-mail ou identifiant</label>
+            <input
+              id="admin-identifier"
+              type="text"
+              autoComplete="username"
+              value={identifier}
+              onChange={(event) => setIdentifier(event.target.value)}
+              className="w-full border rounded-lg px-4 py-2 dark:bg-gray-800"
+              required
+            />
+          </div>
+          <div>
             <label htmlFor="admin-password" className="block text-sm font-medium mb-2">Mot de passe</label>
             <input
               id="admin-password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="w-full border rounded-lg px-4 py-2 dark:bg-gray-800"

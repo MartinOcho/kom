@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
-import { ExternalLink, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import OchoKOMLogo from '@/components/ui/OchoKOMLogo';
 
 export default function Header() {
@@ -29,11 +29,8 @@ export default function Header() {
   }, [isMenuOpen]);
 
   const navItems = [
-    { href: '/', label: 'Accueil' },
-    { href: '/about', label: 'À Propos' },
-    { href: '/features', label: 'Services' },
-    // Pricing page temporarily removed
-    { href: '/contact', label: 'Contact' },
+    { href: '/', label: 'Portfolio' },
+    { href: '/about', label: 'OchoKOM' },
   ];
 
   return (
@@ -41,7 +38,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center" aria-label="Accueil - OchoKOM">
+          <Link href="/" className="flex items-center" aria-label="Portfolio - OchoKOM">
             <OchoKOMLogo size={40} title="OchoKOM - Martin Ocho" className="color-primary" />
           </Link>
 
@@ -56,26 +53,7 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href="https://ochoapp.ochokom.com/users/ocho_martin"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
-            >
-              OchoApp
-              <ExternalLink size={14} aria-hidden={true} />
-            </a>
           </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Link
-              href="/contact"
-              className="px-4 py-2 bg-primary text-white rounded-md hover:bg-opacity-95 transition-colors"
-            >
-              Commencer
-            </Link>
-          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -96,7 +74,7 @@ export default function Header() {
         {isMenuOpen && (
           <div ref={mobileMenuRef} className="md:hidden pb-4 border-t" id="mobile-menu" aria-hidden={!isMenuOpen}>
             <nav className="flex flex-col space-y-2 pt-4" role="navigation" aria-label="Menu mobile">
-              {navItems.map((item, idx) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -106,23 +84,6 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
-              <a
-                href="https://ochoapp.ochokom.com/users/ocho_martin"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-900 rounded"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                OchoApp
-                <ExternalLink size={14} aria-hidden={true} />
-              </a>
-              <Link
-                href="/contact"
-                className="px-4 py-2 bg-primary text-white rounded hover:bg-opacity-95 transition-colors text-sm font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Commencer
-              </Link>
             </nav>
           </div>
         )}

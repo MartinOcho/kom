@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "admin:create": "node scripts/create-admin.mjs",
     "postinstall": "npx prisma generate"
   },
   "dependencies": {
@@ -15,7 +16,7 @@
     "@prisma/client": "^7.8.0",
     "clsx": "^2.0.0",
     "lucide-react": "^0.263.1",
-    "next": "^16.2.10",
+    "next": "^16.5.0",
     "pg": "^8.23.0",
     "prisma": "^7.8.0",
     "react": "^18.2.0",
