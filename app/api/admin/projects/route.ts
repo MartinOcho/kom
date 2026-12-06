@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
 import { ADMIN_SESSION_COOKIE, validateAdminSessionToken } from '@/lib/admin-session';
+import { getAvailableProjectSlug, slugifyProjectTitle } from '@/lib/project-slug';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,28 +32,14 @@ const updateProjectSchema = projectSchema.extend({
 
 type ProjectData = z.infer<typeof projectSchema>;
 
-function slugify(value: string) {
-  const slug = value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+async function findAvailableProjectSlug(title: string, excludedSlug?: string) {
+  const baseSlug = slugifyProjectTitle(title);
+  const projects = await prisma.project.findMany({
+    where: { slug: { startsWith: baseSlug } },
+    select: { slug: true },
+  });
 
-  return slug || 'projet';
-}
-
-async function createUniqueProjectSlug(title: string) {
-  const baseSlug = slugify(title);
-  let slug = baseSlug;
-  let suffix = 2;
-
-  while (await prisma.project.findUnique({ where: { slug }, select: { id: true } })) {
-    slug = `${baseSlug}-${suffix}`;
-    suffix += 1;
-  }
-
-  return slug;
+  return getAvailableProjectSlug(title, projects.map((project) => project.slug), excludedSlug);
 }
 
 function toProjectData(data: ProjectData) {
@@ -98,7 +85,7 @@ export async function POST(request: Request) {
   const project = await prisma.project.create({
     data: {
       ...toProjectData(parsed.data),
-      slug: await createUniqueProjectSlug(parsed.data.title),
+      slug: await findAvailableProjectSlug(parsed.data.title),
     },
   });
 
@@ -125,7 +112,7 @@ export async function PATCH(request: Request) {
   const { id, ...data } = parsed.data;
   const existingProject = await prisma.project.findUnique({
     where: { id },
-    select: { id: true },
+    select: { id: true, title: true, slug: true },
   });
   if (!existingProject) {
     return NextResponse.json({ error: 'Projet introuvable.' }, { status: 404 });
@@ -133,7 +120,12 @@ export async function PATCH(request: Request) {
 
   const project = await prisma.project.update({
     where: { id },
-    data: toProjectData(data),
+    data: {
+      ...toProjectData(data),
+      slug: data.title === existingProject.title
+        ? existingProject.slug
+        : await findAvailableProjectSlug(data.title, existingProject.slug),
+    },
   });
 
   return NextResponse.json({ project });

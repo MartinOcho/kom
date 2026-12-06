@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ImageIcon, Link as LinkIcon, Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import { Button, Card } from '@/components/ui';
+import { getAvailableProjectSlug } from '@/lib/project-slug';
 
 type Project = {
   id: string;
+  slug: string;
   title: string;
   description: string;
   imageUrl: string | null;
@@ -52,6 +54,12 @@ export default function AdminProjectsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const editedProject = projects.find((project) => project.id === editingId);
+  const slugPreview = form.title.trim()
+    ? editingId && editedProject?.title === form.title
+      ? editedProject.slug
+      : getAvailableProjectSlug(form.title, projects.map((project) => project.slug), editedProject?.slug)
+    : '';
 
   useEffect(() => {
     let active = true;
@@ -189,6 +197,11 @@ export default function AdminProjectsPage() {
                   maxLength={120}
                   required
                 />
+                {slugPreview && (
+                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400" aria-live="polite">
+                    Slug : <code className="text-primary">{slugPreview}</code>
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="project-description" className="mb-2 block text-sm font-medium">Description</label>
