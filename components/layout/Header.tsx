@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import OchoKOMLogo from '@/components/ui/OchoKOMLogo';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -39,7 +40,7 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center" aria-label="Portfolio de Martin Ocho">
-            <OchoKOMLogo size={40} title="OchoKOM - Martin Ocho" className="color-primary" />
+            <OchoKOMLogo size={40} title="OchoKOM - Martin Ocho" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -55,19 +56,21 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            ref={(node) => {
-              menuButtonRef.current = node;
-            }}
-            className="md:hidden p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-controls="mobile-menu"
-            aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? 'Fermer le menu mobile' : 'Ouvrir le menu mobile'}
-          >
-            {isMenuOpen ? <X size={24} aria-hidden={true} /> : <Menu size={24} aria-hidden={true} />}
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              ref={(node) => {
+                menuButtonRef.current = node;
+              }}
+              className="rounded-md p-2 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-controls="mobile-menu"
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? 'Fermer le menu mobile' : 'Ouvrir le menu mobile'}
+            >
+              {isMenuOpen ? <X size={24} aria-hidden={true} /> : <Menu size={24} aria-hidden={true} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
