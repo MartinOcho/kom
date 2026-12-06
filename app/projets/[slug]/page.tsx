@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <h2 id="project-preview-heading" className="mb-4 text-xl font-semibold">
               Aperçu du site
             </h2>
-            <div className="aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-800">
+            <div className="aspect-video max-sm:aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-800">
               <iframe
                 src={project.projectUrl}
                 title={`Aperçu du site ${project.title}`}
