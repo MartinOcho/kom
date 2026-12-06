@@ -24,7 +24,7 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-          <p>&copy; {currentYear} OchoKOM</p>
+          <p>&copy; {currentYear} Martin Ocho · OchoKOM</p>
         </div>
       </div>
     </footer>

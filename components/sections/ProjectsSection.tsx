@@ -41,9 +41,9 @@ export default function ProjectsSection() {
   }, []);
 
   return (
-    <section className="bg-gray-50 py-20 dark:bg-gray-900">
+    <section id="projects" className="bg-gray-50 py-20 dark:bg-gray-900">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionTitle title="Projets" subtitle="Sélection de projets publiés par OchoKOM." />
+        <SectionTitle title="Réalisations" subtitle="Une sélection de projets présentés par Martin Ocho." />
 
         {status === 'loading' && (
           <p className="text-center text-gray-600 dark:text-gray-400" role="status">Chargement des projets…</p>

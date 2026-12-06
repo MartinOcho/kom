@@ -8,12 +8,12 @@ import Footer from '@/components/layout/Footer';
 export const metadata: Metadata = {
   metadataBase: new URL('https://ochokom.com'),
   title: {
-    default: 'OchoKOM | Portfolio',
+    default: 'Martin Ocho',
     template: '%s | OchoKOM',
   },
-  description: 'Portfolio et présentation de l’entreprise OchoKOM.',
-  keywords: ['OchoKOM', 'portfolio'],
-  authors: [{ name: 'OchoKOM' }],
+  description: 'Portfolio professionnel de Martin Ocho, développeur web indépendant.',
+  keywords: ['Martin Ocho', 'portfolio', 'développeur web'],
+  authors: [{ name: 'Martin Ocho' }],
   robots: {
     index: true,
     follow: true,
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://ochokom.com',
-    title: 'OchoKOM | Portfolio',
-    description: 'Portfolio et présentation de l’entreprise OchoKOM.',
+    title: 'Martin Ocho',
+    description: 'Portfolio professionnel de Martin Ocho, développeur web indépendant.',
     siteName: 'OchoKOM',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OchoKOM | Portfolio',
-    description: 'Portfolio et présentation de l’entreprise OchoKOM.',
+    title: 'Martin Ocho',
+    description: 'Portfolio professionnel de Martin Ocho, développeur web indépendant.',
   },
 };
 
