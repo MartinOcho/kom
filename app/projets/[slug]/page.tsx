@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 title={`Aperçu du site ${project.title}`}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                sandbox="allow-forms allow-popups allow-scripts"
+                sandbox="allow-forms allow-popups allow-scripts allow-same-origin"
                 className="h-full w-full border-0"
               />
             </div>
