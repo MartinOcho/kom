@@ -41,6 +41,7 @@ export async function proxy(request: NextRequest) {
   // Content Security Policy - minimal starter
   const csp = [
     "default-src 'self'",
+    "frame-src 'self' https:",
     "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: https:",
